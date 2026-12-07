@@ -1777,77 +1777,66 @@
     <nav class="sidebar-nav" aria-label="Menu Utama Aplikasi">
       <div class="nav-section-label">Menu Utama</div>
 
-      <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-        <span>1. Dashboard</span>
-      </button>
-
-      <button class="nav-item" data-view="siswa" onclick="switchView('siswa')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>2. Data Awal Siswa</span>
-        <span class="nav-badge" id="badgeStudentCount">0</span>
-      </button>
-
-      <button class="nav-item" data-view="tugas" onclick="switchView('tugas')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>3. Nilai Tugas</span>
-      </button>
-
-      <button class="nav-item" data-view="uh" onclick="switchView('uh')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span>4. Nilai UH</span>
-      </button>
-
-      <button class="nav-item" data-view="asas" onclick="switchView('asas')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="m9 10 2 2 4-4"/></svg>
-        <span>5. Nilai ASAS</span>
-      </button>
-
-      <button class="nav-item" data-view="kehadiran" onclick="switchView('kehadiran')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-        <span>6. Rekap Kehadiran</span>
-      </button>
-
-      <button class="nav-item" data-view="keaktifan" onclick="switchView('keaktifan')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        <span>7. Penilaian Keaktifan</span>
-      </button>
-
-      <button class="nav-item" data-view="sikap" onclick="switchView('sikap')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        <span>8. Penilaian Sikap</span>
-      </button>
-
-      <button class="nav-item" data-view="input-nilai" onclick="switchView('input-nilai')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        <span>9. Input Nilai</span>
+      <button class="nav-item active" data-view="pengaturan" onclick="switchView('pengaturan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82l-.06-.06A2 2 0 0 1 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>1. Pengaturan Aplikasi</span>
       </button>
 
       <button class="nav-item" data-view="bobot" onclick="switchView('bobot')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
-        <span>10. Pengaturan Bobot Nilai</span>
+        <span>2. Pengaturan Bobot Nilai</span>
+      </button>
+
+      <button class="nav-item" data-view="siswa" onclick="switchView('siswa')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>3. Data Siswa</span><span class="nav-badge" id="badgeStudentCount">0</span>
+      </button>
+
+      <button class="nav-item" data-view="tugas" onclick="switchView('tugas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>4. Nilai Tugas</span>
+      </button>
+
+      <button class="nav-item" data-view="uh" onclick="switchView('uh')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>5. Nilai UH</span>
+      </button>
+
+      <button class="nav-item" data-view="asas" onclick="switchView('asas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="m9 10 2 2 4-4"/></svg>
+        <span>6. Nilai ASAS</span>
+      </button>
+
+      <button class="nav-item" data-view="kehadiran" onclick="switchView('kehadiran')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+        <span>7. Rekap Kehadiran</span>
+      </button>
+
+      <button class="nav-item" data-view="keaktifan" onclick="switchView('keaktifan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        <span>8. Penilaian Keaktifan</span>
+      </button>
+
+      <button class="nav-item" data-view="sikap" onclick="switchView('sikap')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>9. Penilaian Sikap</span>
       </button>
 
       <div class="nav-section-label">Evaluasi &amp; Laporan</div>
 
       <button class="nav-item" data-view="rekap" onclick="switchView('rekap')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
-        <span>11. Rekap Nilai Akhir</span>
+        <span>10. Rekap Nilai (4–9)</span>
       </button>
 
       <button class="nav-item" data-view="analisis" onclick="switchView('analisis')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span>12. Analisis &amp; Keadilan Nilai</span>
+        <span>11. Analisis</span>
       </button>
 
       <button class="nav-item" data-view="cetak" onclick="switchView('cetak')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-        <span>13. Cetak dan Export</span>
-      </button>
-
-      <button class="nav-item" data-view="pengaturan" onclick="switchView('pengaturan')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>14. Pengaturan Aplikasi</span>
+        <span>12. Cetak dan Hapus</span>
       </button>
     </nav>
 
@@ -2899,6 +2888,19 @@
           </div>
         </div>
 
+        <div class="card no-print" style="border-color:var(--danger-100);">
+          <div class="card-header" style="background:var(--danger-50);">
+            <div class="card-title" style="color:var(--danger-700);">Zona Penghapusan Data</div>
+          </div>
+          <div class="card-body">
+            <p style="color:var(--danger-700); margin-bottom:12px;">Data tidak pernah dihapus secara otomatis oleh sistem. Gunakan tombol di bawah hanya jika Anda benar-benar ingin mengosongkan data.</p>
+            <div class="toolbar">
+              <button class="btn btn-danger-soft btn-sm" onclick="openResetModal('grades')">Hapus Semua Nilai Saja</button>
+              <button class="btn btn-danger btn-sm" onclick="openResetModal('all')">Reset Seluruh Data Aplikasi</button>
+            </div>
+          </div>
+        </div>
+
         <div class="print-sheet" id="printSheetArea"></div>
       </section>
 
@@ -3017,16 +3019,6 @@
                   </label>
                 </div>
 
-                <div style="padding:14px; background:var(--danger-50); border:1px solid var(--danger-100); border-radius:var(--radius-md);">
-                  <div style="font-weight:700; color:var(--danger-700); margin-bottom:4px;">Zona Penghapusan Data</div>
-                  <p style="font-size:11.5pt; color:var(--danger-700); margin-bottom:10px;">
-                    Data tidak pernah dihapus secara otomatis oleh sistem. Gunakan tombol di bawah hanya jika Anda benar-benar ingin mengosongkan data.
-                  </p>
-                  <div class="toolbar">
-                    <button class="btn btn-danger-soft btn-sm" onclick="openResetModal('grades')">Hapus Semua Nilai Saja</button>
-                    <button class="btn btn-danger btn-sm" onclick="openResetModal('all')">Reset Seluruh Data Aplikasi</button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -3634,7 +3626,7 @@
     sikapDetails: {},
     auditLogs: [],
     activeContext: {
-      currentView: "dashboard",
+      currentView: "pengaturan",
       selectedClass: "",
       selectedSubject: "Matematika",
       sidebarCollapsed: false
@@ -4472,7 +4464,7 @@
   }
 
   function refreshCurrentView() {
-    const view = appState.activeContext.currentView || "dashboard";
+    const view = appState.activeContext.currentView || "pengaturan";
     if (view === "dashboard") renderDashboard();
     else if (view === "siswa") renderStudentsTable();
     else if (view === "tugas") renderTugasView();
@@ -7546,8 +7538,8 @@
           <div class="print-kop-detail">${escapeHtml(s.schoolAddress || "")}</div>
           <div class="print-kop-detail">
             ${s.schoolWebsite ? `Laman : <span class="print-kop-link">${escapeHtml(s.schoolWebsite)}</span>` : ""}
-            ${s.schoolWebsite && s.schoolEmail ? " &nbsp;|&nbsp; " : ""}
-            ${s.schoolEmail ? `Pos-el : <span class="print-kop-link">${escapeHtml(s.schoolEmail)}</span>` : ""}
+            ${s.schoolWebsite && s.schoolEmail ? " &nbsp;&nbsp; " : ""}
+            ${s.schoolEmail ? `E-mail : <span class="print-kop-link">${escapeHtml(s.schoolEmail)}</span>` : ""}
           </div>
         </div>
         <div class="print-kop-logo">${getLogoHtml("logoSekolah")}</div>
@@ -7619,7 +7611,7 @@
       <div class="print-signatures">
         <div class="sig-box">
           <div>Mengetahui,</div>
-          <div>Kepala ${escapeHtml(s.schoolName || "SMP Negeri 3 Besuki")}</div>
+          <div>Kepala Sekolah</div>
           <div class="sig-space"></div>
           <div class="sig-name">${escapeHtml(s.principalName || "...................................................")}</div>
           <div>NIP. ${escapeHtml(s.principalNip || ".........................................")}</div>
