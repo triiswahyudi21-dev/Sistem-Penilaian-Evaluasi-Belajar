@@ -2088,6 +2088,7 @@
             <p class="page-subtitle">Isi nilai per tugas (<strong>Tugas 1, Tugas 2, dst.</strong>). Rata-rata dihitung otomatis dan tersinkron ke <strong>Input Nilai</strong>.</p>
           </div>
           <div class="toolbar">
+            <button class="btn btn-navy" onclick="openSinglePasteModal('tugas')">Paste Nilai</button>
             <button class="btn btn-secondary" onclick="removeTugasColumn()">- Kurangi Kolom</button>
             <button class="btn btn-soft" onclick="addTugasColumn()">+ Tambah Kolom Tugas</button>
             <button class="btn btn-primary" onclick="switchView('input-nilai')">Lihat di Input Nilai →</button>
@@ -2129,6 +2130,7 @@
             <p class="page-subtitle">Isi nilai per ulangan harian (<strong>UH 1, UH 2, dst.</strong>). Rata-rata otomatis tersinkron ke <strong>Input Nilai</strong>.</p>
           </div>
           <div class="toolbar">
+            <button class="btn btn-navy" onclick="openSinglePasteModal('uh')">Paste Nilai</button>
             <button class="btn btn-secondary" onclick="removeUhColumn()">- Kurangi Kolom</button>
             <button class="btn btn-soft" onclick="addUhColumn()">+ Tambah Kolom UH</button>
             <button class="btn btn-primary" onclick="switchView('input-nilai')">Lihat di Input Nilai →</button>
@@ -2170,6 +2172,7 @@
             <p class="page-subtitle">Input nilai <strong>ASAS Utama</strong> dan <strong>Remedial / Susulan</strong> yang otomatis tersinkron ke <strong>Input Nilai</strong>.</p>
           </div>
           <div class="toolbar">
+            <button class="btn btn-navy" onclick="openSinglePasteModal('asas')">Paste Nilai ASAS</button>
             <button class="btn btn-primary" onclick="switchView('input-nilai')">Lihat di Input Nilai →</button>
           </div>
         </div>
@@ -3201,6 +3204,28 @@
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeModal('pasteStudentsModal')">Batal</button>
       <button class="btn btn-primary" id="btnConfirmPasteStudents" onclick="commitPastedStudents()" disabled>Simpan Data Siswa Valid</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Paste Nilai khusus Tugas, UH, dan ASAS -->
+<div class="modal-backdrop" id="singlePasteModal">
+  <div class="modal-box modal-lg">
+    <div class="modal-header">
+      <h3 id="singlePasteTitle">Paste Nilai</h3>
+      <button class="modal-close" onclick="closeModal('singlePasteModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert alert-info"><div>Salin nilai dari Excel lalu tempel di bawah. Urutan baris mengikuti daftar siswa pada kelas aktif. Bisa tempel satu kolom nilai saja atau sertakan NIS di kolom pertama. Untuk Tugas/UH, beberapa kolom sekaligus akan mengisi Tugas 1, Tugas 2, dan seterusnya.</div></div>
+      <div class="form-group">
+        <label class="form-label" for="singlePasteTextarea">Tempel nilai dari Excel:</label>
+        <textarea id="singlePasteTextarea" class="form-control mono" rows="8" placeholder="85&#10;90&#10;78" oninput="previewSinglePaste()"></textarea>
+      </div>
+      <div id="singlePastePreview" style="margin-top:14px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('singlePasteModal')">Batal</button>
+      <button class="btn btn-primary" id="singlePasteApply" onclick="commitSinglePaste()" disabled>Terapkan Nilai</button>
     </div>
   </div>
 </div>
@@ -6777,6 +6802,71 @@
 
     saveState();
     renderGradeEntryTable();
+  }
+
+  let singlePasteType = "tugas";
+  let singlePasteBuffer = [];
+
+  function openSinglePasteModal(type) {
+    singlePasteType = type;
+    const titles = { tugas: "Paste Nilai Tugas", uh: "Paste Nilai UH", asas: "Paste Nilai ASAS Utama" };
+    document.getElementById("singlePasteTitle").textContent = titles[type] || "Paste Nilai";
+    document.getElementById("singlePasteTextarea").value = "";
+    document.getElementById("singlePastePreview").innerHTML = "";
+    document.getElementById("singlePasteApply").disabled = true;
+    singlePasteBuffer = [];
+    openModal("singlePasteModal");
+  }
+
+  function previewSinglePaste() {
+    const raw = document.getElementById("singlePasteTextarea").value;
+    const cls = appState.activeContext.selectedClass;
+    const students = appState.students.filter(st => !cls || st.className === cls).sort((a,b) => a.name.localeCompare(b.name,"id"));
+    const lines = raw.split(/\r?\n/).filter(line => line.trim() !== "");
+    singlePasteBuffer = [];
+    lines.forEach((line, idx) => {
+      const cols = splitRowColumns(line);
+      let student = null, offset = 0;
+      const byNis = students.find(st => String(st.nis || "").toLowerCase() === String(cols[0] || "").trim().toLowerCase());
+      if (byNis) { student = byNis; offset = 1; }
+      else student = students[idx];
+      if (!student) return;
+      const vals = cols.slice(offset).map(v => String(v).trim() === "" ? null : Number(String(v).replace(",", ".")));
+      if (!vals.length || vals.some(v => v !== null && (!Number.isFinite(v) || v < 0 || v > 100))) return;
+      singlePasteBuffer.push({ student, vals });
+    });
+    const preview = document.getElementById("singlePastePreview");
+    const btn = document.getElementById("singlePasteApply");
+    btn.disabled = singlePasteBuffer.length === 0;
+    preview.innerHTML = singlePasteBuffer.length
+      ? `<div class="badge badge-success">${singlePasteBuffer.length} siswa siap diterapkan</div><p class="form-hint" style="margin-top:6px;">Pastikan urutan siswa dan nilai sudah sesuai sebelum menerapkan.</p>`
+      : `<p class="form-hint">Belum ada nilai valid. Masukkan angka 0–100 sesuai urutan siswa atau sertakan NIS.</p>`;
+  }
+
+  function commitSinglePaste() {
+    if (!singlePasteBuffer.length) return;
+    const sub = appState.activeContext.selectedSubject;
+    singlePasteBuffer.forEach(({student, vals}) => {
+      if (singlePasteType === "tugas" || singlePasteType === "uh") {
+        const detail = singlePasteType === "tugas" ? getTugasDetail(student.id, sub) : getUhDetail(student.id, sub);
+        const count = singlePasteType === "tugas" ? (appState.tugasColumnCount || 4) : (appState.uhColumnCount || 4);
+        vals.slice(0, count).forEach((v, i) => { detail.scores[i] = v; });
+        const valid = detail.scores.slice(0, count).filter(v => v !== null && v !== undefined && v !== "").map(Number);
+        const avg = valid.length ? Number((valid.reduce((a,b)=>a+b,0)/valid.length).toFixed(2)) : null;
+        ensureGradeEntryExists(student.id, sub)[singlePasteType] = avg;
+      } else {
+        const detail = getAsasDetail(student.id, sub);
+        detail.main = vals[0] ?? null;
+        const entry = ensureGradeEntryExists(student.id, sub);
+        entry.asas = computeAsasFinalScore(detail);
+      }
+    });
+    saveState();
+    if (singlePasteType === "tugas") renderTugasView();
+    else if (singlePasteType === "uh") renderUhView();
+    else renderAsasView();
+    closeModal("singlePasteModal");
+    showToast(`Paste nilai ${singlePasteType.toUpperCase()} berhasil untuk ${singlePasteBuffer.length} siswa.`, "success");
   }
 
   let parsedGradesBuffer = [];
